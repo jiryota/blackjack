@@ -64,12 +64,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#120805;}
 body{
   font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   color:var(--ivory);
-  -webkit-text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-select:none;
 }
-html{overflow-x:hidden}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none !important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0;}
 button:disabled{cursor:default;}
@@ -104,48 +104,41 @@ svg{display:block}
   background:linear-gradient(180deg, #f4e2a1, var(--gold) 45%, #7d5c14);
   box-shadow:0 2px 8px rgba(0,0,0,.55);
 }
+/* 상단 한 줄 레일(제목 없음): 왼쪽 효과음·공유 버튼, 오른쪽 내 콩 잔고 알약.
+   큰 글씨(카카오톡 인앱 가가)·긴 자릿수에서도 알약 내용이 줄어들어 잘리지 않는다 */
 .header-in{
   position:relative;z-index:1;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 14px 10px;
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px 7px;
 }
-.brand{
-  margin:0;
-  font-family:"Black Han Sans", Pretendard, sans-serif;
-  font-weight:400;
-  font-size:clamp(16px, 4.8vw, 21px);
-  letter-spacing:.6px;line-height:1;
-  white-space:nowrap;
-  background:linear-gradient(180deg, #fff3c4 0%, #e8c65a 48%, #b8891f 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(0,0,0,.65));
-}
-.head-right{display:flex;align-items:center;gap:6px;min-width:0}
+.head-right{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
 .mute-btn{
-  width:40px;height:40px;flex:none;border-radius:50%;
+  width:36px;height:36px;flex:none;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,.28);border:1px solid rgba(212,175,55,.35);color:var(--gold-hi);
 }
-.mute-btn svg{width:19px;height:19px}
+.mute-btn svg{width:18px;height:18px}
 .mute-btn .slash{display:none}
 .mute-btn.muted{opacity:.55}
 .mute-btn.muted .wave{display:none}
 .mute-btn.muted .slash{display:block}
 .mute-btn:active{background:rgba(0,0,0,.45)}
 .bank{
-  display:flex;align-items:center;gap:6px;
-  padding:5px 12px 5px 8px;border-radius:999px;
+  flex:0 1 auto;margin-left:auto;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:5px 12px 5px 9px;border-radius:999px;
   background:rgba(8,30,22,.78);
   border:1px solid rgba(212,175,55,.55);
   box-shadow:inset 0 2px 5px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.06);
-  min-width:0;
+  min-width:0;max-width:100%;
 }
 .bank .coin{width:18px;height:18px;flex:none}
-.bank-lbl{font-size:11px;font-weight:700;color:rgba(251,246,232,.68);white-space:nowrap}
+.bank-lbl{font-size:11px;font-weight:700;color:rgba(251,246,232,.68);white-space:nowrap;flex:none}
 .bank-num{
   font-family:"Barlow Condensed", Pretendard, sans-serif;
-  font-size:21px;font-weight:700;line-height:1;color:var(--gold-hi);
+  font-size:clamp(17px, 5.4vw, 21px);font-weight:700;line-height:1;color:var(--gold-hi);
   letter-spacing:.3px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  min-width:0;
 }
 .bank.pulse{animation:bankPulse .32s ease}
 @keyframes bankPulse{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -177,6 +170,7 @@ svg{display:block}
   width:100%;max-width:620px;margin:0 auto;
   padding:0 12px 2px;
   display:flex;flex-direction:column;
+  row-gap:14px;
 }
 
 /* ---------- 딜러 아트(탑다운 이레즈미) ---------- */
@@ -258,7 +252,7 @@ svg{display:block}
 .bet-tag:empty{display:none}
 
 .hand-line{
-  display:flex;align-items:center;justify-content:center;gap:10px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
   flex-wrap:wrap;width:100%;perspective:700px;min-height:84px;
 }
 .cards{
@@ -753,13 +747,14 @@ svg{display:block}
 }
 .dock .in{position:relative;z-index:1}
 
-.me-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-bottom:4px}
+/* 2줄 프로필 스트립: 1줄 = 닉네임 알약 + 최고 기록, 2줄 = 상태 문구 전체 */
+.me-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;margin-bottom:2px}
 .nick-btn{
   display:inline-flex;align-items:center;gap:6px;
-  min-height:44px;padding:0 12px 0 10px;border-radius:999px;
+  min-height:36px;padding:0 11px 0 9px;border-radius:999px;
   background:rgba(0,0,0,.3);border:1px solid rgba(212,175,55,.38);
   font-size:13px;font-weight:700;color:var(--gold-hi);
-  max-width:52%;min-width:0;
+  flex:0 1 auto;max-width:62%;min-width:0;
 }
 .nick-btn:active{background:rgba(0,0,0,.5)}
 .nick-btn .nick-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -768,12 +763,12 @@ svg{display:block}
 .nick-btn{position:relative}
 .me-strip.has-medal{margin-top:15px}
 .nick-btn .nick-medal{position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:2}
-.me-stats{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ivory-dim);white-space:nowrap;overflow:hidden;min-width:0}
-.me-rank{display:inline-flex;align-items:baseline;gap:3px}
+.me-stats{display:contents;font-size:12px;color:var(--ivory-dim)}
+.me-rank{display:inline-flex;align-items:baseline;gap:3px;flex:0 0 auto;margin-left:auto;white-space:nowrap}
 .me-rank .lbl{opacity:.62;font-weight:700;font-size:11px}
 .me-rank strong{font-family:"Barlow Condensed", Pretendard, sans-serif;font-size:17px;font-weight:700;color:var(--gold-hi);letter-spacing:.2px;line-height:1}
-.me-sep{opacity:.4}
-.me-rec{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.me-sep{display:none}
+.me-rec{flex:1 1 100%;min-width:0;text-align:right;font-size:11.5px;line-height:1.35;font-weight:600;white-space:normal;overflow:visible;text-overflow:clip}
 
 .panel{display:flex;flex-direction:column;gap:8px}
 .bet-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -805,7 +800,7 @@ svg{display:block}
   color:#fff;border:2px solid rgba(255,255,255,.86);
   box-shadow:0 4px 0 rgba(0,0,0,.38), 0 6px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.28);
   transition:transform .06s, box-shadow .06s, filter .15s, opacity .15s;
-  overflow:hidden;
+  overflow:hidden;white-space:nowrap;
 }
 .chip::before{
   content:"";position:absolute;inset:3px;border-radius:10px;
@@ -1794,7 +1789,12 @@ svg{display:block}
   .card .center .letter{font-size:34px}
   .cards:empty::before{width:66px;height:94px}
   .hand-line{min-height:96px}
-  .brand{font-size:22px}
+  .header-in{gap:8px;padding:9px 14px 10px}
+  .head-right{gap:6px}
+  .mute-btn{width:40px;height:40px}
+  .mute-btn svg{width:19px;height:19px}
+  .bank{padding:5px 12px 5px 8px}
+  .bank-num{font-size:21px}
   .act{font-size:19px;min-height:60px}
   .actor{font-size:19px}
   .my-hands.split .card{width:54px;height:78px}
@@ -1810,18 +1810,27 @@ svg{display:block}
 
 /* 세로가 짧은 휴대폰(예: 412×744~800)에서도 카드·베팅줄·배너·도크가 겹치지 않게 컴팩트 조정 */
 @media (max-height: 800px){
+  .header-in{padding:5px 12px 6px;gap:3px 6px}
+  .bank{padding:4px 12px 4px 9px}
   .me-strip.has-medal{margin-top:9px}
-  .panel{gap:6px}
-  .chip{height:46px}
-  .chip.allin{height:48px}
-  .btn-deal{min-height:48px}
-  .actions .btn-ghost{min-height:48px}
-  .dock{padding:7px 14px 7px}
+  .nick-btn{min-height:34px}
+  .panel{gap:5px}
+  .bet-hint{margin-top:2px}
+  .clear-btn{min-height:36px;padding:0 12px}
+  .chip{height:44px}
+  .chip.allin{height:46px}
+  .btn-deal{min-height:46px}
+  .actions .btn-ghost{min-height:46px}
+  .dock{padding:5px 14px 6px}
   .card{width:56px;height:79px}
   .cards:empty::before{width:56px;height:79px}
   /* 베팅 패널이 떠 있는 도크가 가장 높으므로 장식 아크를 접어 카드·배너 자리를 확보 */
   body.dock-bet .mid-line{display:none}
   body.dock-bet .table.is-room .room-stage{padding-top:0}
+}
+/* 390×844 처럼 800을 살짝 넘는 화면에서도 베팅 중에는 아크를 접어 딜러 사진과 카드 자리를 지킨다 */
+@media (max-height: 880px){
+  body.dock-bet .mid-line{display:none}
 }
 /* 아주 짧은 화면(360×700 등) — 추가 컴팩트 */
 @media (max-height: 700px){
@@ -2082,7 +2091,6 @@ svg{display:block}
 
   <header class="rail top">
     <div class="in header-in">
-      <h1 class="brand">쏠수있어 블랙잭</h1>
       <div class="head-right">
         <button type="button" class="mute-btn" id="muteBtn" aria-label="효과음 끄기" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2979,6 +2987,7 @@ svg{display:block}
     var p = DB.player;
     return {
       nickname: p.nickname || '',
+      owner: !!p.owner,
       chips: p.chips,
       peak: p.peak,
       wins: p.wins,
@@ -3485,17 +3494,18 @@ svg{display:block}
   // API 핸들러
   // ------------------------------------------------------------------
   function apiNickname(body, now) {
+    var p = DB.player;
     var name = cleanNickname(body ? body.nickname : null);
     if (name === null) return fail('닉네임은 2~12자로 입력해 주세요.', 'bad_nickname', 400);
-    if (!NICKNAME_ALNUM.test(name)) {
+    var ownerName = !!(p.owner && name === OWNER_NICK);
+    if (!ownerName && !NICKNAME_ALNUM.test(name)) {
       if (NICKNAME_CHARS.test(name) && name.length < 2) return fail('닉네임은 2글자 이상이어야 해요.', 'nickname_too_short', 400);
       return fail(NICKNAME_CHARS_MSG, 'nickname_chars', 400);
     }
-    var p = DB.player;
     var cur = p.nickname || '';
     var changes = parseInt(p.nick_changes || 0, 10) || 0;
     if (cur === name) return ok(meState(now));
-    if (name.length < 2) return fail('닉네임은 2글자 이상이어야 해요.', 'nickname_too_short', 400);
+    if (!ownerName && name.length < 2) return fail('닉네임은 2글자 이상이어야 해요.', 'nickname_too_short', 400);
     if (cur && changes >= 1) return fail('닉네임은 1회만 변경할 수 있어요.', 'nickname_limit', 403);
     p.nickname = name;
     p.nick_changes = changes + (cur ? 1 : 0);
@@ -3622,9 +3632,109 @@ svg{display:block}
 
   loadState();
 
+  // ------------------------------------------------------------------
+  // 주인님(🫅) 전용 세팅 — URL 해시 #k=<비밀키> 로만 동작한다.
+  // 비밀키 원문은 코드에 넣지 않고 SHA-256 다이제스트만 비교한다(순수 JS SHA-256, 구형 웹뷰에서도 동작).
+  // ------------------------------------------------------------------
+  var OWNER_NICK = '🫅';
+  var OWNER_CHIPS = 100000000; // 1억 콩
+  var OWNER_KEY_SHA256 = '26a68a3e7e0e69246531b8307e59af9b3c5234ee3741cc16230b9e5e120a0607';
+
+  function utf8Bytes(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        var c2 = str.charCodeAt(i + 1);
+        if (c2 >= 0xDC00 && c2 <= 0xDFFF) { c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00); i++; }
+      }
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function sha256Hex(str) {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var bytes = utf8Bytes(str);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      for (var i = 0; i < 16; i++) {
+        w[i] = (bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3];
+      }
+      for (i = 16; i < 64; i++) {
+        var s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        var s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  var ownerApplied = false;
+  function applyOwnerKeyFromHash() {
+    try {
+      var hash = String(global.location.hash || '');
+      var m = /^#k=([A-Za-z0-9._-]{1,64})$/.exec(hash);
+      if (!m) return false;
+      if (sha256Hex(m[1]).toLowerCase() !== OWNER_KEY_SHA256) return false;
+      var p = DB.player;
+      p.chips = OWNER_CHIPS;
+      p.peak = Math.max(parseInt(p.peak || 0, 10) || 0, OWNER_CHIPS);
+      p.nickname = OWNER_NICK;
+      p.owner = 1;
+      p.updated_at = nowSec();
+      saveState();
+      ownerApplied = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function clearOwnerHash() {
+    try {
+      if (global.history && global.history.replaceState) {
+        global.history.replaceState(null, '', global.location.pathname + global.location.search);
+      }
+    } catch (e) {
+      try { global.location.hash = ''; } catch (e2) { /* ignore */ }
+    }
+  }
+  if (applyOwnerKeyFromHash()) clearOwnerHash();
+
   global.BJEngine = {
     request: request,
     save: saveState,
+    ownerApplied: ownerApplied,
     // 테스트/디버그용 읽기 전용 정보 (상태 변경에는 쓰지 않는다)
     version: 1
   };
@@ -6919,6 +7029,34 @@ svg{display:block}
     }
   }
 
+  // 큰 글씨 설정(카카오톡 인앱 '가가' 등)이나 긴 자릿수에서도 글자가 잘리지 않게
+  // 실제로 넘칠 때만 그 요소의 글자 크기를 조금씩 줄여 맞춘다.
+  function fitLabels() {
+    function fitEl(el) {
+      if (!el || !el.offsetParent) return;
+      el.style.fontSize = '';
+      var base = parseFloat(window.getComputedStyle(el).fontSize);
+      if (!base) return;
+      var size = base, guard = 0;
+      while (el.scrollWidth > el.clientWidth + 0.5 && size > 10 && guard < 80) {
+        size = Math.max(10, size - 0.5);
+        el.style.fontSize = size + 'px';
+        guard++;
+      }
+    }
+    if (els.bankNum && els.bankPill && els.bankPill.offsetParent) {
+      els.bankNum.style.fontSize = '';
+      var bsize = parseFloat(window.getComputedStyle(els.bankNum).fontSize) || 20, bg = 0;
+      while (els.bankPill.scrollWidth > els.bankPill.clientWidth + 0.5 && bsize > 10 && bg < 80) {
+        bsize = Math.max(10, bsize - 0.5);
+        els.bankNum.style.fontSize = bsize + 'px';
+        bg++;
+      }
+    }
+    var nodes = document.querySelectorAll('#chipsRow .chip, #playPanel .act, #allIn, #againRow .btn-deal, #roomReadyPanel .btn-deal');
+    for (var i = 0; i < nodes.length; i++) fitEl(nodes[i]);
+  }
+
   function renderDock() {
     var mode = currentDockMode();
     var inBet = (mode === 'solo-bet' || mode === 'room-bet');
@@ -6953,6 +7091,7 @@ svg{display:block}
     } else if (S.player && S.player.chips >= MIN_BET && !S.busy) {
       S.borrowAutoShown = false;
     }
+    fitLabels();
   }
 
   // ------------------------------------------------------------------
@@ -7394,7 +7533,8 @@ svg{display:block}
       return;
     }
     if (cleaned.length > MAX_NAME) { els.nickErr.textContent = '닉네임은 12자까지 쓸 수 있어요.'; return; }
-    if (nickAlnumOnly() && !/^[가-힣A-Za-z0-9]{2,12}$/.test(cleaned)) {
+    var ownerNameOk = !!(S.player && S.player.owner && cleaned === '🫅');
+    if (nickAlnumOnly() && !ownerNameOk && !/^[가-힣A-Za-z0-9]{2,12}$/.test(cleaned)) {
       els.nickErr.textContent = '닉네임은 한글, 영어, 숫자만 사용할 수 있어요. (2~12자)';
       return;
     }
@@ -7985,6 +8125,15 @@ svg{display:block}
     renderAll();
     say('welcome');
     scheduleIdleSay();
+    // 주인님 비밀키(#k=…)로 1억 콩 + 🫅 세팅이 적용된 경우 알려 준다 (스플래시가 떠 있으면 끝난 뒤에)
+    if (window.BJEngine && window.BJEngine.ownerApplied) {
+      window.BJEngine.ownerApplied = false;
+      var sp = document.getElementById('jSplash');
+      if (sp && !sp.hidden) setTimeout(function () { toast('🫅 1억 콩 세팅 완료'); }, 2300);
+      else toast('🫅 1억 콩 세팅 완료');
+    }
+    window.addEventListener('resize', function () { fitLabels(); });
+    window.addEventListener('orientationchange', function () { setTimeout(fitLabels, 120); });
     // (첫 로드에 이미 결과가 떠 있으면 fetchMe에서 결과 대사로 교체된다)
 
     if (S.hasPlayer) return;
