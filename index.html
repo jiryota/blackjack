@@ -2441,7 +2441,7 @@ svg{display:block}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
       <span>친구에게 보내기</span>
     </button>
-    <p class="rank-foot">기록은 이 브라우저에만 저장돼요. 콩이 10,000콩 미만이 되면 '그지전용 사금융캐피탈'에서 선이자 30,000콩 떼고 270,000콩을 빌릴 수 있어요.</p>
+    <p class="rank-foot">기록은 이 브라우저에만 저장돼요. 콩이 10,000콩 미만이 되면 '그지전용 사금융캐피탈'에서 선이자 100,000콩 떼고 900,000콩을 빌릴 수 있어요.</p>
   </div>
 </section>
 
@@ -2496,11 +2496,11 @@ svg{display:block}
   <div class="loan-step" id="loanOfferStep">
     <div class="loan-receipt" aria-label="대출 조건">
       <div class="loan-r-head"><span>LOAN TERMS</span><span>선이자 10%</span></div>
-      <div class="loan-r-row"><span>대출원금</span><strong id="loanPrincipal">300,000콩</strong></div>
-      <div class="loan-r-row fee"><span>선이자 (10%)</span><strong id="loanFee">-30,000콩</strong></div>
-      <div class="loan-r-row total"><span>실수령</span><strong id="loanPayout">+270,000콩</strong></div>
+      <div class="loan-r-row"><span>대출원금</span><strong id="loanPrincipal">1,000,000콩</strong></div>
+      <div class="loan-r-row fee"><span>선이자 (10%)</span><strong id="loanFee">-100,000콩</strong></div>
+      <div class="loan-r-row total"><span>실수령</span><strong id="loanPayout">+900,000콩</strong></div>
     </div>
-    <p class="loan-fineprint">※ 선이자는 원금에서 먼저 뗀다. 갚을 때는 원금 300,000콩.<br>리필 기록은 평생 남아요.</p>
+    <p class="loan-fineprint">※ 선이자는 원금에서 먼저 뗀다. 갚을 때는 원금 1,000,000콩.<br>리필 기록은 평생 남아요.</p>
     <button type="button" class="btn-gold loan-go" id="borrowAccept">빌려줘?</button>
     <div class="modal-actions">
       <button type="button" class="btn-ghost" id="borrowCancel">닫기</button>
@@ -2510,9 +2510,9 @@ svg{display:block}
   <!-- 2단계: 딜러와의 문장 채팅 -->
   <div class="loan-step" id="loanPhraseStep" hidden>
     <div class="loan-strip" aria-hidden="true">
-      <span>원금<strong id="loanStripPrincipal">300,000</strong></span>
-      <span class="fee">선이자 -10%<strong id="loanStripFee">-30,000</strong></span>
-      <span class="net">실수령<strong id="loanStripPayout">+270,000</strong></span>
+      <span>원금<strong id="loanStripPrincipal">1,000,000</strong></span>
+      <span class="fee">선이자 -10%<strong id="loanStripFee">-100,000</strong></span>
+      <span class="net">실수령<strong id="loanStripPayout">+900,000</strong></span>
     </div>
     <div class="borrow-chat" id="borrowChat" aria-live="polite"></div>
     <div class="borrow-guide">
@@ -2754,14 +2754,14 @@ svg{display:block}
   var SHOE_DECKS = 6;
 
   var REFILL_PHRASE = '제발';
-  var REFILL_PRINCIPAL = 300000;
-  var REFILL_FEE = 30000;
-  var REFILL_PAYOUT = REFILL_PRINCIPAL - REFILL_FEE; // 270000
+  var REFILL_PRINCIPAL = 1000000;
+  var REFILL_FEE = 100000;
+  var REFILL_PAYOUT = REFILL_PRINCIPAL - REFILL_FEE; // 900000
   var REFILL_WRONG_MSGS = [
     '너 한글치는거 보니까 넌 담보있어야겠다',
     '내가 소련말로 설명했냐? 말귀 못알아먹어?'
   ];
-  var REFILL_OK_LINE = '선이자 10% 아시죠???? 원금 30만 콩에서 30,000콩 떼고 270,000콩 입금! 리필 기록은 평생 남아요 ㅎ';
+  var REFILL_OK_LINE = '선이자 10% 아시죠???? 원금 100만 콩에서 100,000콩 떼고 900,000콩 입금! 리필 기록은 평생 남아요 ㅎ';
 
   var QUEST_1M_TARGET = 1000000;
   var QUEST_1M_REWARD = 500000;
@@ -3847,7 +3847,7 @@ svg{display:block}
       nick_changes: 0, can_change_nickname: true, min_nickname_len: 2, nickname_alnum_only: false,
       rank: null, peak_rank: null, can_refill: false,
       debt_title: '', debtor_title: false, debtor_cleared: false, debtor_won_start: 0, win_title: '',
-      refill_principal: 300000, refill_fee: 30000, refill_payout: 270000
+      refill_principal: 1000000, refill_fee: 100000, refill_payout: 900000
     };
   }
 
@@ -4083,9 +4083,9 @@ svg{display:block}
       '허허, 17에서 멈추라니까 22가 됐네요. 손님 승리입니다~'
     ],
     refill: [
-      '0콩 실화예요? 선이자 10% 아시죠???? 30,000콩 떼고 270,000콩 입금… 리필 기록은 남아요~ ㅋㅋ',
-      '리필 들어갑니다~ 선이자 30,000콩 떼고 270,000콩 드렸어요, 기록엔 리필 1회 박힘 ㅋㅋ',
-      '빈손 됐네? 선이자 30,000콩 떼고 270,000콩 다시 드릴게요~ 이번엔 좀 지켜요 ㅎ'
+      '0콩 실화예요? 선이자 10% 아시죠???? 100,000콩 떼고 900,000콩 입금… 리필 기록은 남아요~ ㅋㅋ',
+      '리필 들어갑니다~ 선이자 100,000콩 떼고 900,000콩 드렸어요, 기록엔 리필 1회 박힘 ㅋㅋ',
+      '빈손 됐네? 선이자 100,000콩 떼고 900,000콩 다시 드릴게요~ 이번엔 좀 지켜요 ㅎ'
     ],
     join: [
       '오 뉴비 입장~ 자리 앉아요, 빨리 13초 룰임!',
@@ -7150,7 +7150,7 @@ svg{display:block}
     grid.appendChild(recBox('누적 승리 금액', fmt(totalWon), '콩', nextNote));
     grid.appendChild(recBox('누적 전적', wins + '승 ' + pushes + '무 ' + losses + '패', '', '승률 ' + wr + ' · 블랙잭 ' + (p.blackjacks || 0) + '회'));
     var refills = p.refills || 0;
-    var debt = (typeof p.debt === 'number') ? p.debt : refills * 300000;
+    var debt = (typeof p.debt === 'number') ? p.debt : refills * 1000000;
     grid.appendChild(recBox('리필', String(refills), '회', refills > 0 ? ('사채업자 빚 ' + fmt(debt) + '콩') : '아직 빚 없음 · 깔끔한 손님'));
     var dTitle = debtTitleOfPlayer(p);
     grid.appendChild(recBox('빚 칭호', dTitle || '없음', '', dTitle ? '누적 승리 100만 콩 더 따면 탈출!' : '빚 없이 플레이 중'));
@@ -7304,8 +7304,8 @@ svg{display:block}
     '너 한글치는거 보니까 넌 담보있어야겠다',
     '내가 소련말로 설명했냐? 말귀 못알아먹어?'
   ];
-  var REFILL_OK_LINE = '선이자 10% 아시죠???? 30,000콩 떼고 270,000콩 입금!';
-  var LOAN_DEFAULT = { principal: 300000, fee: 30000, payout: 270000 };
+  var REFILL_OK_LINE = '선이자 10% 아시죠???? 100,000콩 떼고 900,000콩 입금!';
+  var LOAN_DEFAULT = { principal: 1000000, fee: 100000, payout: 900000 };
   var BORROW_GREETING = '선이자 10% 아시죠???? 콩 다 잃었으면 빌려 드려야죠. 딱 한 마디만 똑똑히 적어 보세요~ ㅎ';
 
   function loanTerms() {
